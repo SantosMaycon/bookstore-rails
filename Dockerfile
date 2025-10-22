@@ -10,19 +10,19 @@ RUN echo "deb http://archive.debian.org/debian/ buster main" > /etc/apt/sources.
 # nodejs: para o asset pipeline do Rails (JavaScript runtime)
 RUN apt-get update -qq && apt-get install -y --no-install-recommends build-essential libpq-dev nodejs
 
-# Define o diretório de trabalho
+# Define o diretório de trabalho interno do container
 WORKDIR /myapp
 
-# Copia e instala as gems
+# Copia e instala as gems do projeto
 COPY Gemfile Gemfile.lock ./
 RUN gem install bundler:2.2.17
 RUN bundle install
 
-# Copia o código da aplicação
+# Copia todo o código da aplicação para dentro da imagem
 COPY . .
 
-# Expõe a porta do servidor Rails
+# Expõe a porta que o servidor Rails irá usar
 EXPOSE 3000
 
-# Comando para iniciar o servidor
+# Comando padrão para iniciar o servidor
 CMD ["rails", "server", "-b", "0.0.0.0"]
