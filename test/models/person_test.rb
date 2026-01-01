@@ -1,7 +1,47 @@
 require 'test_helper'
 
 class PersonTest < ActiveSupport::TestCase
-  # test "the truth" do
-  #   assert true
-  # end
+ setup do
+  @person = people(:admin)
+ end
+
+  test "should be valid without changes" do
+    assert @person.valid?
+  end
+
+  test "shouldn't be valid without name" do
+    @person.name = ' '
+    assert !@person.valid?
+  end
+
+  test "shouldn't have name longer than 50 characters" do
+    @person.name = '*' * 51
+    assert !@person.valid?
+  end
+
+  test "could have a empty email" do
+    @person.email = ''
+    assert @person.valid?
+  end
+
+  test "shouldn't have invalid email" do
+    @person.email = 'foor@bar'
+    assert !@person.valid?
+  end
+
+  test "shouldn't have duplicate email" do
+    duplicate_person = @person.dup
+    @person.save
+    assert !duplicate_person.valid?
+  end
+
+  test "shouldn't the born date be less than 16 years ago" do
+    @person.born_at = Date.current - 15.years
+    assert !@person.valid?
+  end
+
+  test "born date could be greater than 16 years ago" do
+    @person.born_at = Date.current - 17.years
+    assert @person.valid?
+  end
 end

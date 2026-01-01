@@ -1,0 +1,14 @@
+es:
+  activerecord:
+    models:
+      person: Persona
+      book: Libro
+    attributes:
+      person:
+        name: Nombre
+        email: E-mail
+        born_at: Fecha de nacimiento
+        password: Contraseña
+        admin: Administrador
+      book:
+        title: Título

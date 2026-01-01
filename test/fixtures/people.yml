@@ -1,15 +1,15 @@
 # Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  name: MyString
-  email: MyString
-  password: MyString
-  born_at: 2025-10-25
-  admin: false
+admin:
+  name: Maycon Santos
+  email: mayconalves.santos14@gmail.com
+  password: secret
+  born_at: 1998-03-23
+  admin: true
 
-two:
-  name: MyString
-  email: MyString
-  password: MyString
-  born_at: 2025-10-25
+autor:
+  name: Autor Exemplo
+  email: autor@exemplo.com
+  password: secretagain
+  born_at: 1976-01-01
   admin: false

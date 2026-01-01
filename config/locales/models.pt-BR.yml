@@ -1,0 +1,14 @@
+pt-BR:
+  activerecord:
+    models:
+      person: Pessoa
+      book: Livro
+    attributes:
+      person:
+        name: Nome
+        email: E-mail
+        born_at: Data de Nascimento
+        password: Senha
+        admin: Administrador
+      book:
+        title: Título

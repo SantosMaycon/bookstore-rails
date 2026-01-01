@@ -1,13 +1,19 @@
 <p id="notice"><%= notice %></p>
 
 <p>
-  <strong>Name:</strong>
+  <%# <strong>Name:</strong> %>
+  <strong>
+    <%= Person.human_attribute_name(:name) %>
+  </strong>
   <%= @person.name %>
 </p>
 
 <p>
-  <strong>Email:</strong>
-  <%= @person.email %>
+  <%# <strong>Email:</strong> %>
+  <strong>
+    <%= Person.human_attribute_name(:email) %>
+  </strong>
+  <%= mail_to @person.email %>
 </p>
 
 <p>
