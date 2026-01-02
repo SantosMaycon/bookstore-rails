@@ -17,7 +17,7 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
 
   test "should create person" do
     assert_difference('Person.count') do
-      post people_url, params: { person: { admin: false, born_at: 20.years.ago.to_date, email: "test@example.com", name: "Test User", password: "password123" } }
+      post people_url, params: { person: { admin: @person.admin, born_at: @person.born_at, email: "test@example.com", name:  @person.name, password: "password123", password_confirmation: "password123" } }
     end
 
     assert_redirected_to person_url(Person.last)
@@ -33,9 +33,22 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "should update person" do
-    patch person_url(@person), params: { person: { admin: @person.admin, born_at: @person.born_at, email: @person.email, name: "Updated Name", password: @person.password } }
+  test "should update person without changing password" do
+    old_digest = @person.password_digest
+    patch person_url(@person), params: { person: { admin: @person.admin, born_at: @person.born_at, email: @person.email, name: @person.name } }
+
     assert_redirected_to person_url(@person)
+    @person.reload
+    assert_equal old_digest, @person.password_digest
+  end
+
+  test "should update person changing password" do
+    old_digest = @person.password_digest
+    patch person_url(@person), params: { person: { admin: @person.admin, born_at: @person.born_at, email: @person.email, name: @person.name, password: "newpassword" } }
+
+    assert_redirected_to person_url(@person)
+    @person.reload
+    assert_not_equal old_digest, @person.password_digest
   end
 
   test "should destroy person" do
@@ -44,5 +57,14 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to people_url
+  end
+
+
+  test "should authenticate with valid password" do
+    assert @person.authenticate('secret')
+  end
+
+  test "should not authenticate with invalid password" do
+    assert_not @person.authenticate('wrongpassword')
   end
 end

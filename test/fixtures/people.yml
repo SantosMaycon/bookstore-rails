@@ -3,13 +3,13 @@
 admin:
   name: Maycon Santos
   email: mayconalves.santos14@gmail.com
-  password: secret
+  password_digest: <%= BCrypt::Password.create('secret') %>
   born_at: 1998-03-23
   admin: true
 
 autor:
   name: Autor Exemplo
   email: autor@exemplo.com
-  password: secretagain
+  password_digest: <%= BCrypt::Password.create('secretagain') %>
   born_at: 1976-01-01
   admin: false

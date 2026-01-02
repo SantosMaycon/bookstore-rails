@@ -7,6 +7,16 @@ class Person < ApplicationRecord
   validates :born_at, presence: true
   validate :age_limit
 
+  has_secure_password
+  has_secure_token :password_reset_token
+  
+  validates :password, presence: { on: :create }, length: { minimum: 8, allow_blank: true }
+
+  def self.auth(email, password)
+    person = Person.find_by(email: email.downcase)
+    person && person.authenticate(password) ? person : nil
+  end
+
   private
 
   def age_limit

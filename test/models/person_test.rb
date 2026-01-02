@@ -51,4 +51,17 @@ class PersonTest < ActiveSupport::TestCase
     @person.save
     assert_equal email.downcase, @person.reload.email
   end
+
+
+  test "should have the method auth that use email and password to authenticate" do
+    assert_respond_to Person, :auth
+  end
+
+  test "should authenticate with valid email and password" do
+    assert_not_nil Person.auth(@person.email, 'secret')
+  end
+
+  test "should not authenticate with invalid email" do
+    assert_nil Person.auth(@person.email, 'wrongpassword')
+  end
 end
