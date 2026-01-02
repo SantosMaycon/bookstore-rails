@@ -44,4 +44,11 @@ class PersonTest < ActiveSupport::TestCase
     @person.born_at = Date.current - 17.years
     assert @person.valid?
   end
+
+  test "should be email saved in lowercase" do
+    email = "TAQ@EXAMPLE.COM"
+    @person.email = email
+    @person.save
+    assert_equal email.downcase, @person.reload.email
+  end
 end
