@@ -8,9 +8,10 @@ class Person < ApplicationRecord
   private
 
   def age_limit
-    if self.born_at.nil? || Date.current - self.born_at < 16.years
+    return if self.born_at.nil?
+    age = ((Date.current - self.born_at) / 365.25).to_i
+    if age < 16
       errors.add(:born_at, I18n.t('activerecord.errors.messages.older_than_16', default: 'must be at least 16 years ago'))
-      throw(:abort)
     end
   end
 end

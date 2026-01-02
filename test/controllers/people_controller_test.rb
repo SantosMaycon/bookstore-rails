@@ -2,7 +2,7 @@ require 'test_helper'
 
 class PeopleControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @person = people(:one)
+    @person = people(:admin)
   end
 
   test "should get index" do
@@ -17,7 +17,7 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
 
   test "should create person" do
     assert_difference('Person.count') do
-      post people_url, params: { person: { admin: @person.admin, born_at: @person.born_at, email: @person.email, name: @person.name, password: @person.password } }
+      post people_url, params: { person: { admin: false, born_at: 20.years.ago.to_date, email: "test@example.com", name: "Test User", password: "password123" } }
     end
 
     assert_redirected_to person_url(Person.last)
@@ -34,7 +34,7 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update person" do
-    patch person_url(@person), params: { person: { admin: @person.admin, born_at: @person.born_at, email: @person.email, name: @person.name, password: @person.password } }
+    patch person_url(@person), params: { person: { admin: @person.admin, born_at: @person.born_at, email: @person.email, name: "Updated Name", password: @person.password } }
     assert_redirected_to person_url(@person)
   end
 
