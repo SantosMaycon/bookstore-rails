@@ -9,8 +9,12 @@ class Person < ApplicationRecord
 
   has_secure_password
   has_secure_token :password_reset_token
-  
+
   validates :password, presence: { on: :create }, length: { minimum: 8, allow_blank: true }
+
+  scope :admins, -> { where(admin: true) }
+  scope :by_domain, ->(domain) { where("email LIKE ?", "%@#{domain}") }
+  default_scope -> { order(:name) }
 
   def self.auth(email, password)
     person = Person.find_by(email: email.downcase)

@@ -64,4 +64,19 @@ class PersonTest < ActiveSupport::TestCase
   test "should not authenticate with invalid email" do
     assert_nil Person.auth(@person.email, 'wrongpassword')
   end
+
+  test "should have admins scope that return only admin users" do
+    admins = Person.admins
+    assert admins.all? { |person| person.admin? }
+  end
+
+  test "should have a scope that return users by domain" do
+    assert_respond_to Person, :by_domain
+    assert_equal 1, Person.by_domain('exemplo.com').size
+  end
+
+  test "should have a scope that return users by alfabetic order" do
+    people = Person.all
+    assert people.first.name < people.last.name, "#{people.last.name} should be after #{people.first.name}"
+  end
 end
