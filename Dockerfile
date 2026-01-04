@@ -8,7 +8,10 @@ RUN echo "deb http://archive.debian.org/debian/ buster main" > /etc/apt/sources.
 # build-essential: para compilar gems nativas
 # libpq-dev: para a gem do PostgreSQL
 # nodejs: para o asset pipeline do Rails (JavaScript runtime)
-RUN apt-get update -qq && apt-get install -y --no-install-recommends build-essential libpq-dev nodejs
+RUN apt-get update -qq && apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    nodejs
 
 # Define o diretório de trabalho interno do container
 WORKDIR /myapp
