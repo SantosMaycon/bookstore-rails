@@ -20,7 +20,7 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
       post people_url, params: { person: { admin: @person.admin, born_at: @person.born_at, email: "test@example.com", name:  @person.name, password: "password123", password_confirmation: "password123" } }
     end
 
-    assert_redirected_to person_url(Person.last)
+    assert_redirected_to person_url(Person.unscoped.last)
   end
 
   test "should show person" do
