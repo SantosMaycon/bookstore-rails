@@ -69,8 +69,8 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
   end
 
 
-  test "should have an admins rout" do
-    assert_recognizes({ path: "/people/admins" }, { controller: 'people', action: 'admins' })
+  test "should have an admins route" do
+    assert_recognizes({ controller: 'people', action: 'admins' }, path: "/people/admins")
   end
 
   test "should list all the admins" do
