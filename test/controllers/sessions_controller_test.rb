@@ -37,4 +37,12 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_nil session[:admin]
     assert_redirected_to new_session_url
   end
+
+  test 'should have a login url' do
+    assert_recognizes({ controller: 'sessions', action: 'new' }, 'authentication')
+  end
+
+  test 'should have a logout url' do
+    assert_recognizes({ controller: 'sessions', action: 'destroy' }, { path: 'logout', method: :delete })
+  end
 end
