@@ -67,4 +67,19 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
   test "should not authenticate with invalid password" do
     assert_not @person.authenticate('wrongpassword')
   end
+
+
+  test "should have an admins rout" do
+    assert_recognizes({ path: "/people/admins" }, { controller: 'people', action: 'admins' })
+  end
+
+  test "should list all the admins" do
+    get admins_people_url
+    assert_response :success
+    assert_select 'table' do
+      assert_select 'tbody' do
+        assert_select 'tr', Person.where(admin: true).count
+      end
+    end
+  end
 end

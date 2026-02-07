@@ -1,5 +1,9 @@
 Rails.application.routes.draw do
-  resources :people
+  resources :people do
+    collection do
+      get 'admins'
+    end
+  end
   resources :sessions, only: %i(new create destroy)
 
   get 'authentication' => 'sessions#new'
