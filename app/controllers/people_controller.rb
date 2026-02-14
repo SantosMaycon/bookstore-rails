@@ -1,5 +1,5 @@
 class PeopleController < ApplicationController
-  before_action :set_person, only: [:show, :edit, :update, :destroy]
+  before_action :set_person, only: [:show, :edit, :update, :destroy, :changed]
 
   # GET /people
   # GET /people.json
@@ -63,6 +63,9 @@ class PeopleController < ApplicationController
 
   def admins
     @admins = Person.admins
+  end
+
+  def changed
   end
 
   private

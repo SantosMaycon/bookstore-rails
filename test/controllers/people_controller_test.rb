@@ -82,4 +82,18 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
       end
     end
   end
+
+
+  test "should have a changed route" do
+    assert_recognizes({ controller: 'people', action: 'changed', id: @person.id.to_s }, 
+                  path: "/people/#{@person.id}/changed")
+  end
+
+  test "should show info about when a person has changed" do
+    get changed_person_url(@person.id)
+    assert_response :success
+    assert_select 'p#name', text: "Name: #{@person.name}"
+    assert_select 'p#created', text: "Created at: #{I18n.localize(@person.created_at)}"
+    assert_select 'p#updated', text: "Updated at: #{I18n.localize(@person.updated_at)}"
+  end
 end

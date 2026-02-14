@@ -3,6 +3,9 @@ Rails.application.routes.draw do
     collection do
       get 'admins'
     end
+    member do
+      get 'changed'
+    end
   end
   resources :sessions, only: %i(new create destroy)
 
