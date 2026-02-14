@@ -4,6 +4,8 @@ class SessionsController < ApplicationController
 
   def create
     person = Person.auth(params[:email], params[:senha])
+    raise NothAuthenticated if !person
+
     if !person
       redirect_to new_session_url
       return
