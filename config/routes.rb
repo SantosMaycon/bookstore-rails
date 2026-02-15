@@ -7,7 +7,12 @@ Rails.application.routes.draw do
       get 'changed'
     end
   end
+
   resources :sessions, only: %i(new create destroy)
+
+  namespace :admin do
+    resources :people
+  end
 
   get 'authentication' => 'sessions#new'
   post 'authentication' => 'sessions#create'
