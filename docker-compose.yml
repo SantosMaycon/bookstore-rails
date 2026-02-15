@@ -11,6 +11,7 @@ services:
     depends_on:
       - db
     environment:
+      RAILS_ENV: development
       DATABASE_URL: postgres://postgres:password@db:5432/bookstore_development
 
   db:
